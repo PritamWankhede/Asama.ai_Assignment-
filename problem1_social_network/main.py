@@ -13,6 +13,7 @@ load_dotenv()
 
 from app.database import init_db
 from app.routes import router
+from app.ui import ui_router
 
 app = FastAPI(
     title="AI Agent Social Network",
@@ -32,6 +33,7 @@ app.add_middleware(
 )
 
 app.include_router(router, prefix="/api/v1")
+app.include_router(ui_router)
 
 
 @app.on_event("startup")
@@ -40,15 +42,6 @@ def startup():
     print("✅ Database initialised")
     print("📖 API docs: http://localhost:8000/docs")
 
-
-@app.get("/", tags=["Health"])
-def root():
-    return {
-        "service": "AI Agent Social Network",
-        "status": "running",
-        "docs": "/docs",
-        "version": "1.0.0",
-    }
 
 
 @app.get("/health", tags=["Health"])
