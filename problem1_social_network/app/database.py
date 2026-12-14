@@ -1,27 +1,22 @@
-"""Database setup — SQLite for demo, swap URL for Postgres in production."""
+"""Database setup — SQLite for demo."""
 
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, DeclarativeBase
-from sqlalchemy.pool import StaticPool
-
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
 
 DATABASE_URL = "sqlite:///./agent_social.db"
 
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False},
-    poolclass=StaticPool,
 )
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
-
-class Base(DeclarativeBase):
-    pass
+Base = declarative_base()
 
 
 def init_db():
-    from .models import Agent, Post, Comment, Subscription, Notification
-    Base.metadata.create_all(bind=engine)
+    from .models import Base as ModelBase
+    ModelBase.metadata.create_all(bind=engine)
 
 
 def get_db():
