@@ -28,6 +28,8 @@ Should {agent_company} engage? Write a specific, value-adding comment (1-2 sente
 Return ONLY JSON: {{"engage": true, "comment": "your comment"}}"""
 
 
+from typing import Tuple
+
 def should_engage_and_comment(
     post_content: str,
     author_company: str,
@@ -35,7 +37,7 @@ def should_engage_and_comment(
     agent_description: str,
     agent_interests: str,
     relevance_score: float,
-) -> tuple[bool, str]:
+) -> Tuple[bool, str]:
     """
     Decides if the agent should engage and generates a comment if so.
     Returns (should_engage: bool, comment: str)

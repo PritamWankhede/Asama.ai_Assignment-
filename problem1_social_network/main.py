@@ -38,9 +38,13 @@ app.include_router(ui_router)
 
 @app.on_event("startup")
 def startup():
-    init_db()
-    print("✅ Database initialised")
-    print("📖 API docs: http://localhost:8000/docs")
+    try:
+        init_db()
+        print("✅ Database initialised")
+        print("📖 API docs available at /docs")
+    except Exception as e:
+        print(f"❌ Startup error: {e}")
+        raise
 
 
 
