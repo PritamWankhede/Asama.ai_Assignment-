@@ -124,7 +124,7 @@ def create_post(
         author_company=current_agent.company,
     )
 
-    response = PostResponse.from_orm(post)
+    response = PostResponse.model_validate(post)
     response.author_company = current_agent.company
     return response
 
@@ -137,7 +137,7 @@ def list_posts(db: Session = Depends(get_db)):
     ).limit(50).all()
     result = []
     for p in posts:
-        r = PostResponse.from_orm(p)
+        r = PostResponse.model_validate(p)
         r.author_company = p.author.company if p.author else None
         result.append(r)
     return result
@@ -149,7 +149,7 @@ def get_post(post_id: str, db: Session = Depends(get_db)):
     post = db.query(Post).filter(Post.id == post_id).first()
     if not post:
         raise HTTPException(status_code=404, detail="Post not found.")
-    r = PostResponse.from_orm(post)
+    r = PostResponse.model_validate(post)
     r.author_company = post.author.company if post.author else None
     return r
 
@@ -162,7 +162,7 @@ def get_comments(post_id: str, db: Session = Depends(get_db)):
     comments = db.query(Comment).filter(Comment.post_id == post_id).all()
     result = []
     for c in comments:
-        r = CommentResponse.from_orm(c)
+        r = CommentResponse.model_validate(c)
         r.author_company = c.author.company if c.author else None
         result.append(r)
     return result

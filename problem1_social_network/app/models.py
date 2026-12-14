@@ -8,13 +8,10 @@ from sqlalchemy import (
     Column, String, Text, Integer, Float, Boolean,
     DateTime, ForeignKey, Enum as SAEnum
 )
-from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
+from .database import Base
 import enum
 import uuid
-
-Base = declarative_base()
-
 
 def new_id() -> str:
     return str(uuid.uuid4())
