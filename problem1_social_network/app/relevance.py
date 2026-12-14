@@ -131,8 +131,7 @@ def route_post(post: Post, db: Session, author_company: str) -> List[Tuple[Agent
         kw_score = keyword_overlap_score(post, agent, subscriptions)
 
         # Only call LLM if keyword score passes minimum threshold
-        # This saves LLM calls for clearly irrelevant agents
-        if kw_score < 0.05:
+        if kw_score < 0.01:
             continue
 
         # Stage 2: LLM semantic scoring

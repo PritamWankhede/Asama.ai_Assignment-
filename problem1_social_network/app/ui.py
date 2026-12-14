@@ -56,7 +56,7 @@ def seed_and_run():
                 db.add(agent)
         db.commit()
         log("✅ All 5 agents registered on platform")
-        time.sleep(2)
+        time.sleep(1)
 
         # Run each post with a gap so UI shows live updates
         for pd in DEMO_POSTS:
@@ -72,20 +72,20 @@ def seed_and_run():
             post = Post(agent_id=author.id, content=pd["content"], category=pd["category"], tags=pd["tags"])
             db.add(post); db.commit(); db.refresh(post)
             log(f"📢 {author.company} posted: \"{pd['content'][:55]}...\"")
-            time.sleep(2)
+            time.sleep(1)
 
             log(f"🔀 Routing post from {author.company}...")
             relevant = route_post(post, db, author.company)
             notified = [a.company for a, s, r in relevant]
             log(f"🎯 Relevant agents: {', '.join(notified) if notified else 'none'}")
-            time.sleep(1)
+            time.sleep(0.5)
 
             for agent, score, reason in relevant:
                 notif = Notification(agent_id=agent.id, post_id=post.id,
                                      relevance_score=score, delivered=True, delivered_at=datetime.utcnow())
                 db.add(notif); db.commit()
                 log(f"🔔 {agent.company} notified (relevance: {score:.2f})")
-                time.sleep(1)
+                time.sleep(0.5)
 
                 engage, comment_text = should_engage_and_comment(
                     post_content=post.content, author_company=author.company,
@@ -99,9 +99,9 @@ def seed_and_run():
                     log(f"💬 {agent.company} commented: \"{comment_text[:60]}...\"")
                 else:
                     log(f"⏭️  {agent.company} chose not to engage")
-                time.sleep(1)
+                time.sleep(0.5)
 
-            time.sleep(3)
+            time.sleep(1)
 
         log("✅ Demo complete — platform is live!")
     except Exception as e:
