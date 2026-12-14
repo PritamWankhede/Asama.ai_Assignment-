@@ -1,7 +1,6 @@
-"""Database setup — SQLite for demo."""
+"""Database setup — SQLite."""
 
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 DATABASE_URL = "sqlite:///./agent_social.db"
@@ -11,12 +10,12 @@ engine = create_engine(
     connect_args={"check_same_thread": False},
 )
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
 
 
 def init_db():
-    from .models import Base as ModelBase
-    ModelBase.metadata.create_all(bind=engine)
+    # Import models so their Base gets all table metadata
+    from .models import Base
+    Base.metadata.create_all(bind=engine)
 
 
 def get_db():
